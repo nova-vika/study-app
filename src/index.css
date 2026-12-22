@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+:root,
+[data-theme='dark'] {
+  /* Dark Espresso Coffee Theme */
+  --bg-base: #120d0a;
+  --bg-sidebar: #18110d;
+  --bg-card: #1f1712;
+  --bg-card-hover: #271d16;
+  --bg-elevated: #261c15;
+  --bg-input: #150f0c;
+  --border-subtle: rgba(224, 192, 158, 0.12);
+  --border-strong: rgba(224, 192, 158, 0.24);
+  --text-primary: #f5ede4;
+  --text-secondary: #cbb59f;
+  --text-muted: #917964;
+  --accent-primary: #c98a4b;
+  --accent-primary-hover: #b5763a;
+  --accent-primary-soft: rgba(201, 138, 75, 0.16);
+  --accent-cyan: #a8b79d;
+  --accent-emerald: #7ea87b;
+  --accent-amber: #d9a052;
+  --accent-rose: #cc6d58;
+  --glass-bg: rgba(24, 17, 13, 0.92);
+  --shadow-card: 0 2px 10px -4px rgba(0, 0, 0, 0.5);
+  --heat-0: #251c16;
+  --heat-1: #4b3322;
+  --heat-2: #7d5233;
+  --heat-3: #b5763a;
+  --heat-4: #e2b27c;
+  --dot-color: rgba(224, 192, 158, 0.12);
+}
+
+[data-theme='light'] {
+  /* Oat Latte Warm Light Theme */
+  --bg-base: #f5efe6;
+  --bg-sidebar: #ede4d7;
+  --bg-card: #fffcf7;
+  --bg-card-hover: #faf3e9;
+  --bg-elevated: #ece2d4;
+  --bg-input: #f8f2e9;
+  --border-subtle: rgba(78, 49, 28, 0.11);
+  --border-strong: rgba(78, 49, 28, 0.22);
+  --text-primary: #2a1c13;
+  --text-secondary: #5c4331;
+  --text-muted: #846a55;
+  --accent-primary: #8b5628;
+  --accent-primary-hover: #6e421d;
+  --accent-primary-soft: rgba(139, 86, 40, 0.11);
+  --accent-cyan: #587051;
+  --accent-emerald: #4d7c49;
+  --accent-amber: #b37422;
+  --accent-rose: #b04b39;
+  --glass-bg: rgba(237, 228, 215, 0.94);
+  --shadow-card: 0 2px 10px -4px rgba(60, 35, 18, 0.1);
+  --heat-0: #e8ded0;
+  --heat-1: #d9be9f;
+  --heat-2: #c29569;
+  --heat-3: #996537;
+  --heat-4: #5e3819;
+  --dot-color: rgba(78, 49, 28, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, Cambria, serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm coffee card surface */
+.bento-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  border-radius: 0.9rem;
+  transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease;
+}
+
+.bento-card-interactive:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+}
+
+.glass-bar {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: var(--border-subtle);
+}
+
+/* Subtle warm vignette background (organic coffee paper feel) */
+.ambient-bg {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 10% 0%, rgba(201, 138, 75, 0.08), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 95% 100%, rgba(139, 86, 40, 0.07), transparent 60%);
+}
+
+[data-theme='light'] .ambient-bg {
+  background-image:
+    radial-gradient(ellipse 75% 50% at 8% 0%, rgba(180, 128, 78, 0.11), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 92% 95%, rgba(120, 82, 50, 0.07), transparent 60%);
+}
+
+/* Solid roasted caramel primary button */
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: #fffaf3;
+  transition: background-color 0.16s ease, transform 0.12s ease, opacity 0.15s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-primary-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* Smooth tactile animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes steamRise {
+  0% {
+    transform: translateY(4px) scaleX(1);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.7;
+  }
+  70% {
+    transform: translateY(-10px) scaleX(1.12);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-20px) scaleX(0.95);
+    opacity: 0;
+  }
+}
+
+.steam-1 {
+  animation: steamRise 2.6s ease-in-out infinite;
+}
+.steam-2 {
+  animation: steamRise 2.6s ease-in-out 0.8s infinite;
+}
+.steam-3 {
+  animation: steamRise 2.6s ease-in-out 1.5s infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float {
+  animation: gentleFloat 4s ease-in-out infinite;
+}
+
+@keyframes shimmerBar {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.loading-shimmer {
+  background: linear-gradient(90deg, var(--bg-elevated) 25%, var(--border-strong) 50%, var(--bg-elevated) 75%);
+  background-size: 200% 100%;
+  animation: shimmerBar 1.5s linear infinite;
+}
+
+/* 3D Flashcard Flip */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(145, 121, 100, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 138, 75, 0.55);
+}
+
+input[type='range'] {
+  accent-color: var(--accent-primary);
+}
